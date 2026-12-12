@@ -1,1 +1,13 @@
-{"name":"gardago","version":"1.0.0","private":true,"scripts":{"dev":"wrangler pages dev public","deploy":"wrangler pages deploy public"},"devDependencies":{"wrangler":"^4.0.0"}}
+
+{
+  "name": "gardago",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy . --project-name=gardago"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
