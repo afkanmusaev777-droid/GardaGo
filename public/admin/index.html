@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>GardaGo — админ-панель</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="adm">
+<section id="login" class="wrap login" hidden>
+  <form id="loginForm" class="box">
+    <img src="/assets/logo.png" alt="GardaGo" height="90">
+    <h1>Вход для администратора</h1>
+    <div class="fld"><label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <p id="loginErr" class="msg" role="alert"></p>
+    <button class="btn" type="submit" style="width:100%">Войти</button>
+  </form>
+</section>
+
+<div id="panel" hidden>
+  <header class="top"><div class="wrap">
+    <img src="/assets/logo.png" alt="GardaGo">
+    <nav class="tabs"><button class="chip on" data-tab="orders">Заказы <span id="newCnt"></span></button><button class="chip" data-tab="menu">Меню</button></nav>
+    <button id="logout" class="btn ghost" style="height:40px;margin:0 0 0 auto;padding:0 18px">Выйти</button>
+  </div></header>
+
+  <main class="wrap" id="tabOrders">
+    <div class="bar"><select id="fStatus" aria-label="Фильтр по статусу"></select><button id="refresh" class="btn ghost" style="height:44px;margin:0">Обновить</button></div>
+    <div id="orders" class="olist"></div>
+  </main>
+
+  <main class="wrap" id="tabMenu" hidden>
+    <form id="itemForm" class="box wide f" novalidate>
+      <h2 id="formTitle">Новое блюдо</h2>
+      <input type="hidden" id="iId">
+      <div class="two">
+        <div class="fld"><label for="iName">Название (русский)</label><input id="iName" maxlength="80" required></div>
+        <div class="fld"><label for="iCat">Категория</label><select id="iCat"></select></div>
+        <div class="fld"><label for="iPrice">Цена, ₾</label><input id="iPrice" type="number" min="0" step="0.5" inputmode="decimal" required></div>
+        <div class="fld"><label for="iEmoji">Эмодзи (если нет фото)</label><input id="iEmoji" maxlength="8" placeholder="🍕"></div>
+      </div>
+      <div class="fld"><label for="iImg">Ссылка на фото (https://… или /assets/food/…)</label><input id="iImg" maxlength="500" placeholder="необязательно"></div>
+      <div class="fld"><label for="iDesc">Описание (русский)</label><textarea id="iDesc" rows="2" maxlength="300"></textarea></div>
+      <div class="two">
+        <div class="fld"><label for="iNameAz">Название — Azərbaycan</label><input id="iNameAz" maxlength="80"></div>
+        <div class="fld"><label for="iNameKa">Название — ქართული</label><input id="iNameKa" maxlength="80"></div>
+        <div class="fld"><label for="iDescAz">Описание — Azərbaycan</label><textarea id="iDescAz" rows="2" maxlength="300"></textarea></div>
+        <div class="fld"><label for="iDescKa">Описание — ქართული</label><textarea id="iDescKa" rows="2" maxlength="300"></textarea></div>
+      </div>
+      <label class="chk"><input id="iAvail" type="checkbox" checked> Показывать в меню</label>
+      <p id="itemErr" class="msg" role="alert"></p>
+      <div class="row"><button class="btn" type="submit" id="itemSave">Сохранить</button><button class="btn ghost" type="button" id="itemCancel" hidden>Отменить</button></div>
+    </form>
+    <div id="items" class="ilist"></div>
+  </main>
+</div>
+<script src="/js/admin.js"></script>
+</body>
+</html>
