@@ -1,0 +1,43 @@
+'use strict';
+const LANGS = ['ru', 'az', 'ka'];
+const I18N = {
+  ru: {
+    title: 'GardaGo — доставка еды в Гардабани', heroTitle: 'Горячая еда с доставкой по Гардабани', heroText: 'Выберите блюда, оставьте адрес — курьер привезёт заказ домой.',
+    fast: 'Быстро', tasty: 'Вкусно', handy: 'Удобно', search: 'Найти блюдо', all: 'Всё меню', cart: 'Корзина', pcs: 'шт.',
+    emptyCart: 'Корзина пуста. Добавьте что-нибудь вкусное.', total: 'Итого', checkout: 'Оформить заказ', order: 'Оформление',
+    name: 'Имя', phone: 'Телефон', address: 'Адрес доставки', addrPh: 'Улица, дом, квартира', comment: 'Комментарий', commentPh: 'Домофон, этаж, пожелания',
+    pay: 'Оплата курьеру', cash: '💵 Наличными', card: '💳 Картой', topay: 'К оплате', confirm: 'Подтвердить заказ', sending: 'Отправляем…', add: 'В корзину',
+    notFound: 'Ничего не найдено. Попробуйте другое слово или категорию.', loadErr: 'Не удалось загрузить меню.', retry: 'Повторить',
+    okTitle: 'Заказ №{id} принят', okText: 'Сумма: {sum}. Мы свяжемся с вами по телефону для подтверждения.', back: 'Вернуться в меню',
+    footer: 'GardaGo · Доставка еды в Гардабани', less: 'Меньше', more: 'Больше', close: 'Закрыть', openCart: 'Открыть корзину',
+    e_name: 'Укажите имя (от 2 символов)', e_phone: 'Укажите корректный телефон', e_address: 'Укажите адрес доставки', e_payment: 'Выберите способ оплаты',
+    e_empty: 'Корзина пуста', e_unavailable: 'Некоторые блюда больше недоступны. Меню обновлено.', e_server: 'Не удалось оформить заказ. Попробуйте ещё раз.',
+    e_network: 'Нет связи с сервером. Проверьте интернет и повторите.',
+  },
+  az: {
+    title: 'GardaGo — Qardabanidə yemək çatdırılması', heroTitle: 'Qardabanidə isti yemək çatdırılması', heroText: 'Yeməkləri seçin, ünvanı yazın — kuryer sifarişi evinizə gətirəcək.',
+    fast: 'Sürətli', tasty: 'Dadlı', handy: 'Rahat', search: 'Yemək axtar', all: 'Bütün menyu', cart: 'Səbət', pcs: 'əd.',
+    emptyCart: 'Səbət boşdur. Dadlı nəsə əlavə edin.', total: 'Cəmi', checkout: 'Sifariş ver', order: 'Sifariş',
+    name: 'Ad', phone: 'Telefon', address: 'Çatdırılma ünvanı', addrPh: 'Küçə, ev, mənzil', comment: 'Qeyd', commentPh: 'Domofon, mərtəbə, istəklər',
+    pay: 'Kuryerə ödəniş', cash: '💵 Nağd', card: '💳 Kartla', topay: 'Ödəniləcək', confirm: 'Sifarişi təsdiqlə', sending: 'Göndərilir…', add: 'Səbətə at',
+    notFound: 'Heç nə tapılmadı. Başqa söz və ya kateqoriya yoxlayın.', loadErr: 'Menyunu yükləmək alınmadı.', retry: 'Təkrar cəhd et',
+    okTitle: '№{id} sifariş qəbul edildi', okText: 'Məbləğ: {sum}. Təsdiq üçün sizinlə telefonla əlaqə saxlayacağıq.', back: 'Menyuya qayıt',
+    footer: 'GardaGo · Qardabanidə yemək çatdırılması', less: 'Azalt', more: 'Artır', close: 'Bağla', openCart: 'Səbəti aç',
+    e_name: 'Adınızı yazın (ən azı 2 simvol)', e_phone: 'Düzgün telefon nömrəsi yazın', e_address: 'Çatdırılma ünvanını yazın', e_payment: 'Ödəniş üsulunu seçin',
+    e_empty: 'Səbət boşdur', e_unavailable: 'Bəzi yeməklər artıq mövcud deyil. Menyu yeniləndi.', e_server: 'Sifariş göndərilmədi. Yenidən cəhd edin.',
+    e_network: 'Serverlə əlaqə yoxdur. İnterneti yoxlayıb təkrar edin.',
+  },
+  ka: {
+    title: 'GardaGo — საჭმლის მიტანა გარდაბანში', heroTitle: 'ცხელი საჭმლის მიტანა გარდაბანში', heroText: 'აირჩიეთ კერძები, მიუთითეთ მისამართი — კურიერი შეკვეთას სახლში მოგიტანთ.',
+    fast: 'სწრაფად', tasty: 'გემრიელად', handy: 'მოსახერხებლად', search: 'კერძის ძებნა', all: 'მთელი მენიუ', cart: 'კალათა', pcs: 'ც.',
+    emptyCart: 'კალათა ცარიელია. დაამატეთ რაიმე გემრიელი.', total: 'ჯამი', checkout: 'შეკვეთის გაფორმება', order: 'გაფორმება',
+    name: 'სახელი', phone: 'ტელეფონი', address: 'მიტანის მისამართი', addrPh: 'ქუჩა, სახლი, ბინა', comment: 'კომენტარი', commentPh: 'დომოფონი, სართული, სურვილები',
+    pay: 'გადახდა კურიერთან', cash: '💵 ნაღდი', card: '💳 ბარათით', topay: 'გადასახდელი', confirm: 'შეკვეთის დადასტურება', sending: 'იგზავნება…', add: 'კალათაში',
+    notFound: 'ვერაფერი მოიძებნა. სცადეთ სხვა სიტყვა ან კატეგორია.', loadErr: 'მენიუს ჩატვირთვა ვერ მოხერხდა.', retry: 'თავიდან ცდა',
+    okTitle: 'შეკვეთა №{id} მიღებულია', okText: 'თანხა: {sum}. დასადასტურებლად ტელეფონით დაგიკავშირდებით.', back: 'მენიუში დაბრუნება',
+    footer: 'GardaGo · საჭმლის მიტანა გარდაბანში', less: 'ნაკლები', more: 'მეტი', close: 'დახურვა', openCart: 'კალათის გახსნა',
+    e_name: 'მიუთითეთ სახელი (მინ. 2 სიმბოლო)', e_phone: 'მიუთითეთ სწორი ტელეფონის ნომერი', e_address: 'მიუთითეთ მიტანის მისამართი', e_payment: 'აირჩიეთ გადახდის მეთოდი',
+    e_empty: 'კალათა ცარიელია', e_unavailable: 'ზოგიერთი კერძი აღარ არის ხელმისაწვდომი. მენიუ განახლდა.', e_server: 'შეკვეთის გაფორმება ვერ მოხერხდა. სცადეთ თავიდან.',
+    e_network: 'სერვერთან კავშირი არ არის. შეამოწმეთ ინტერნეტი და სცადეთ თავიდან.',
+  },
+};
