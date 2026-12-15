@@ -82,3 +82,4 @@ wrangler d1 execute DB --local --file=migrations/0002_seed.sql
 printf 'ADMIN_PASSWORD=test-password-123\nSESSION_SECRET=local-secret-local-secret-1234\n' > .dev.vars
 wrangler pages dev public --d1 DB
 ```
+        
