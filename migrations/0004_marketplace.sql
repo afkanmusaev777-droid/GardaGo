@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS restaurants (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE CHECK (length(slug) BETWEEN 2 AND 60), name TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'cafe' CHECK (kind IN ('cafe','restaurant','fastfood')), cuisine TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', description_az TEXT NOT NULL DEFAULT '', description_ka TEXT NOT NULL DEFAULT '', description_en TEXT NOT NULL DEFAULT '', accent TEXT NOT NULL DEFAULT '#FF6A00', accent2 TEXT NOT NULL DEFAULT '#E85500', logo_url TEXT NOT NULL DEFAULT '', cover_url TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', address TEXT NOT NULL DEFAULT '', hours_text TEXT NOT NULL DEFAULT '', delivery_fee_cents INTEGER NOT NULL DEFAULT 0 CHECK (delivery_fee_cents >= 0), min_order_cents INTEGER NOT NULL DEFAULT 0 CHECK (min_order_cents >= 0), commission_bp INTEGER NOT NULL DEFAULT 0 CHECK (commission_bp BETWEEN 0 AND 10000), accepts_card INTEGER NOT NULL DEFAULT 0, telegram_chat_id TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','active','hidden')), is_open INTEGER NOT NULL DEFAULT 0, sort INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+ALTER TABLE items ADD COLUMN restaurant_id INTEGER REFERENCES restaurants(id);
+ALTER TABLE orders ADD COLUMN restaurant_id INTEGER REFERENCES restaurants(id);
+ALTER TABLE orders ADD COLUMN delivery_fee_cents INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN lat REAL;
+ALTER TABLE orders ADD COLUMN lng REAL;
+ALTER TABLE orders ADD COLUMN idem_key TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_idem ON orders(idem_key) WHERE idem_key IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_items_rest ON items(restaurant_id);
+CREATE INDEX IF NOT EXISTS idx_orders_rest ON orders(restaurant_id);
