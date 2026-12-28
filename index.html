@@ -3,39 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GardaGo — доставка еды в Гардабани</title>
-<meta name="description" content="GardaGo: доставка еды в Гардабани. Yemək çatdırılması. საჭმლის მიტანა. Food delivery.">
-<meta name="theme-color" content="#FF6A00">
-<link rel="manifest" href="/manifest.webmanifest">
+<meta name="robots" content="noindex,nofollow">
+<title>GardaGo — админ-панель</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="GardaGo">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="/css/market.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/admin.css">
 </head>
-<body>
-<div id="off" class="off" role="status" hidden></div>
-<header class="bar"><div class="wrap">
-  <a href="/" data-link class="brand" aria-label="GardaGo"><img src="/assets/logo-gardago.webp" alt="GardaGo" width="84" height="56"></a>
-  <select id="lang" class="lang" aria-label="Language">
-    <option value="ru">RU</option><option value="az">AZ</option><option value="ka">KA</option><option value="en">EN</option>
-  </select>
-</div></header>
-<main id="view" class="wrap"></main>
+<body class="adm">
+<section id="login" class="wrap login" hidden>
+  <form id="loginForm" class="box">
+    <img src="/assets/logo.png" alt="GardaGo" height="90">
+    <h1>Вход для администратора</h1>
+    <div class="fld"><label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <p id="loginErr" class="msg" role="alert"></p>
+    <button class="btn" type="submit" style="width:100%">Войти</button>
+  </form>
+</section>
 
-<button id="cbar" class="cbar" type="button" data-act="cart" hidden></button>
-<nav class="tabs" aria-label="Navigation">
-  <a href="/" data-link id="tHome"></a>
-  <button type="button" data-act="loc" id="tLoc"></button>
-  <button type="button" data-act="cart" id="tCart"></button>
-</nav>
+<div id="panel" hidden>
+  <header class="top"><div class="wrap">
+    <img src="/assets/logo.png" alt="GardaGo">
+    <nav class="tabs"><button class="chip on" data-tab="orders">Заказы <span id="newCnt"></span></button><button class="chip" data-tab="rest">Заведения</button><button class="chip" data-tab="menu">Меню</button></nav>
+    <button id="logout" class="btn ghost" style="height:40px;margin:0 0 0 auto;padding:0 18px">Выйти</button>
+  </div></header>
 
-<div id="ov" class="ov" data-act="close"></div>
-<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true"></aside>
-<div id="toast" class="toast" role="status" hidden></div>
-<script src="/js/i18n.js"></script>
-<script src="/js/app.js"></script>
+  <main class="wrap" id="tabOrders">
+    <div class="bar"><select id="fStatus" aria-label="Фильтр по статусу"></select><button id="refresh" class="btn ghost" style="height:44px;margin:0">Обновить</button></div>
+    <div id="orders" class="olist"></div>
+  </main>
+
+  <main class="wrap" id="tabRest" hidden>
+    <form id="rForm" class="box wide f" novalidate>
+      <h2 id="rTitle">Новое заведение</h2><input type="hidden" id="rId">
+      <div class="two">
+        <div class="fld"><label for="rName">Название</label><input id="rName" maxlength="80" required></div>
+        <div class="fld"><label for="rSlug">Адрес страницы (латиница, только при создании)</label><input id="rSlug" maxlength="60" placeholder="cafe-name"></div>
+        <div class="fld"><label for="rKind">Тип</label><select id="rKind"><option value="cafe">Кафе</option><option value="restaurant">Ресторан</option><option value="fastfood">Фастфуд</option></select></div>
+        <div class="fld"><label for="rCuisine">Кухня (коды через запятую)</label><input id="rCuisine" placeholder="shashlik,khinkali,soups"></div>
+        <div class="fld"><label for="rFee">Доставка, ₾</label><input id="rFee" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="fld"><label for="rMin">Мин. заказ, ₾</label><input id="rMin" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="fld"><label for="rComm">Комиссия GardaGo, %</label><input id="rComm" type="number" min="0" max="100" step="0.5" inputmode="decimal"></div>
+        <div class="fld"><label for="rHours">Часы работы (текст)</label><input id="rHours" maxlength="120"></div>
+        <div class="fld"><label for="rPhone">Телефон</label><input id="rPhone" type="tel" maxlength="30"></div>
+        <div class="fld"><label for="rAddr">Адрес заведения</label><input id="rAddr" maxlength="150"></div>
+        <div class="fld"><label for="rChat">Telegram chat ID (на будущее)</label><input id="rChat" maxlength="40"></div>
+        <div class="fld"><label for="rStatus">Статус</label><select id="rStatus"><option value="draft">Черновик</option><option value="active">Опубликовано</option><option value="hidden">Скрыто</option></select></div>
+        <div class="fld"><label for="rAcc">Цвет 1</label><input id="rAcc" type="color" value="#ff6a00"></div>
+        <div class="fld"><label for="rAcc2">Цвет 2</label><input id="rAcc2" type="color" value="#e85500"></div>
+      </div>
+      <div class="fld"><label for="rLogo">Логотип (путь /assets/... или https://)</label><input id="rLogo" maxlength="500"></div>
+      <div class="fld"><label for="rCover">Обложка (путь или https://)</label><input id="rCover" maxlength="500"></div>
+      <div class="fld"><label for="rDesc">Описание — русский</label><textarea id="rDesc" rows="2" maxlength="400"></textarea></div>
+      <div class="two">
+        <div class="fld"><label for="rDescAz">Описание — Azərbaycan</label><textarea id="rDescAz" rows="2" maxlength="400"></textarea></div>
+        <div class="fld"><label for="rDescKa">Описание — ქართული</label><textarea id="rDescKa" rows="2" maxlength="400"></textarea></div>
+        <div class="fld"><label for="rDescEn">Описание — English</label><textarea id="rDescEn" rows="2" maxlength="400"></textarea></div>
+      </div>
+      <label class="chk"><input id="rOpen" type="checkbox"> Сейчас принимает заказы (открыто)</label>
+      <label class="chk"><input id="rCard" type="checkbox"> Оплата картой при получении</label>
+      <p id="rErr" class="msg" role="alert"></p>
+      <div class="row"><button class="btn" type="submit">Сохранить</button><button class="btn ghost" type="button" id="rCancel" hidden>Отменить</button></div>
+    </form>
+    <div id="rList" class="ilist"></div>
+  </main>
+
+  <main class="wrap" id="tabMenu" hidden>
+    <form id="itemForm" class="box wide f" novalidate>
+      <h2 id="formTitle">Новое блюдо</h2>
+      <input type="hidden" id="iId">
+      <div class="two">
+        <div class="fld"><label for="iName">Название (русский)</label><input id="iName" maxlength="80" required></div>
+        <div class="fld"><label for="iRest">Заведение</label><select id="iRest"></select></div>
+        <div class="fld"><label for="iCat">Категория</label><select id="iCat"></select></div>
+        <div class="fld"><label for="iPrice">Цена, ₾</label><input id="iPrice" type="number" min="0" step="0.5" inputmode="decimal" required></div>
+        <div class="fld"><label for="iEmoji">Эмодзи (если нет фото)</label><input id="iEmoji" maxlength="8" placeholder="🍕"></div>
+      </div>
+      <div class="fld"><label for="iImg">Ссылка на фото (https://… или /assets/food/…)</label><input id="iImg" maxlength="500" placeholder="необязательно"></div>
+      <div class="fld"><label for="iDesc">Описание (русский)</label><textarea id="iDesc" rows="2" maxlength="300"></textarea></div>
+      <div class="two">
+        <div class="fld"><label for="iNameAz">Название — Azərbaycan</label><input id="iNameAz" maxlength="80"></div>
+        <div class="fld"><label for="iNameKa">Название — ქართული</label><input id="iNameKa" maxlength="80"></div>
+        <div class="fld"><label for="iDescAz">Описание — Azərbaycan</label><textarea id="iDescAz" rows="2" maxlength="300"></textarea></div>
+        <div class="fld"><label for="iDescKa">Описание — ქართული</label><textarea id="iDescKa" rows="2" maxlength="300"></textarea></div>
+      </div>
+      <label class="chk"><input id="iAvail" type="checkbox" checked> Показывать в меню</label>
+      <p id="itemErr" class="msg" role="alert"></p>
+      <div class="row"><button class="btn" type="submit" id="itemSave">Сохранить</button><button class="btn ghost" type="button" id="itemCancel" hidden>Отменить</button></div>
+    </form>
+    <div id="items" class="ilist"></div>
+  </main>
+</div>
+<script src="/js/admin.js"></script>
 </body>
 </html>
