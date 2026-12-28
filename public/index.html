@@ -4,77 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GardaGo — доставка еды в Гардабани</title>
-<meta name="description" content="GardaGo: доставка еды в Гардабани. Yemək çatdırılması. საჭმლის მიტანა.">
+<meta name="description" content="GardaGo: доставка еды в Гардабани. Yemək çatdırılması. საჭმლის მიტანა. Food delivery.">
 <meta name="theme-color" content="#FF6A00">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GardaGo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/css/market.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a href="/" aria-label="GardaGo"><img src="/assets/logo.png" alt="GardaGo"></a>
-  <div class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" data-ph="search" data-aria="search" autocomplete="off">
-  </div>
-  <div class="lang" role="group" aria-label="Language">
-    <button data-lang="ru" lang="ru">RU</button><button data-lang="az" lang="az">AZ</button><button data-lang="ka" lang="ka">KA</button>
-  </div>
+<div id="off" class="off" role="status" hidden></div>
+<header class="bar"><div class="wrap">
+  <a href="/" data-link class="brand" aria-label="GardaGo"><img src="/assets/logo-gardago.webp" alt="GardaGo" width="84" height="56"></a>
+  <select id="lang" class="lang" aria-label="Language">
+    <option value="ru">RU</option><option value="az">AZ</option><option value="ka">KA</option><option value="en">EN</option>
+  </select>
 </div></header>
+<main id="view" class="wrap"></main>
 
-<div id="shop" class="wrap">
-  <section class="hero" id="hero">
-    <div class="copy">
-      <h1 data-i18n="heroTitle"></h1>
-      <p data-i18n="heroText"></p>
-      <div class="pills"><span data-i18n="fast"></span><span data-i18n="tasty"></span><span data-i18n="handy"></span></div>
-    </div>
-    <div class="stage" id="stage" aria-hidden="true">
-      <div class="orb o1"><span>🥟</span></div>
-      <div class="orb o2"><span>🧀</span></div>
-      <div class="orb o3"><span>🍢</span></div>
-    </div>
-  </section>
-  <nav id="cats" class="cats"></nav>
-  <main id="grid" class="grid" aria-live="polite"></main>
-</div>
+<button id="cbar" class="cbar" type="button" data-act="cart" hidden></button>
+<nav class="tabs" aria-label="Navigation">
+  <a href="/" data-link id="tHome"></a>
+  <button type="button" data-act="loc" id="tLoc"></button>
+  <button type="button" data-act="cart" id="tCart"></button>
+</nav>
 
-<section id="success" class="wrap ok" hidden>
-  <div>
-    <div class="tick">✓</div>
-    <h1 id="okTitle"></h1>
-    <p id="okText"></p>
-    <button id="okBack" class="btn" data-i18n="back"></button>
-  </div>
-</section>
-
-<footer class="site" data-i18n="footer"></footer>
-
-<button id="cartBar" type="button" data-aria="openCart"><span id="barCount"></span><span data-i18n="cart"></span><span id="barSum"></span></button>
-<div id="ov" class="overlay"></div>
-
-<aside id="cartSheet" class="sheet" aria-hidden="true">
-  <header><h2 data-i18n="cart"></h2><button class="x" data-close data-aria="close">✕</button></header>
-  <div id="cartBody" class="body"></div>
-  <footer><div class="sum"><span data-i18n="total"></span><span id="cartSum"></span></div><button id="toCheckout" class="btn" style="width:100%" data-i18n="checkout"></button></footer>
-</aside>
-
-<aside id="coSheet" class="sheet" aria-hidden="true">
-  <header><h2 data-i18n="order"></h2><button class="x" data-close data-aria="close">✕</button></header>
-  <form id="coForm" style="display:contents" novalidate>
-    <div class="body" style="display:grid;gap:12px;align-content:start">
-      <div class="fld"><label for="fName" data-i18n="name"></label><input id="fName" name="name" autocomplete="name" maxlength="60" required></div>
-      <div class="fld"><label for="fPhone" data-i18n="phone"></label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+995 5XX XXX XXX" maxlength="20" required></div>
-      <div class="fld"><label for="fAddr" data-i18n="address"></label><input id="fAddr" name="address" autocomplete="street-address" data-ph="addrPh" maxlength="200" required></div>
-      <div class="fld"><label for="fCom" data-i18n="comment"></label><textarea id="fCom" name="comment" rows="2" maxlength="300" data-ph="commentPh"></textarea></div>
-      <div class="fld"><label data-i18n="pay"></label>
-        <div class="pay"><label><input type="radio" name="payment" value="cash" checked><span data-i18n="cash"></span></label><label><input type="radio" name="payment" value="card"><span data-i18n="card"></span></label></div>
-      </div>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p id="coErr" class="msg" role="alert"></p>
-    </div>
-    <footer><div class="sum"><span data-i18n="topay"></span><span id="coSum"></span></div><button class="btn" id="coBtn" type="submit" style="width:100%" data-i18n="confirm"></button></footer>
-  </form>
-</aside>
+<div id="ov" class="ov" data-act="close"></div>
+<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true"></aside>
+<div id="toast" class="toast" role="status" hidden></div>
 <script src="/js/i18n.js"></script>
 <script src="/js/app.js"></script>
 </body>
