@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GardaGo — доставка еды в Гардабани</title>
+<meta name="description" content="GardaGo: доставка еды в Гардабани. Yemək çatdırılması. საჭმლის მიტანა. Food delivery.">
+<meta name="theme-color" content="#FF6A00">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GardaGo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/css/market.css">
+</head>
+<body>
+<div id="off" class="off" role="status" hidden></div>
+<header class="bar"><div class="wrap">
+  <a href="/" data-link class="brand" aria-label="GardaGo"><img src="/assets/logo-gardago.webp" alt="GardaGo" width="84" height="56"></a>
+  <select id="lang" class="lang" aria-label="Language">
+    <option value="ru">RU</option><option value="az">AZ</option><option value="ka">KA</option><option value="en">EN</option>
+  </select>
+</div></header>
+<main id="view" class="wrap"></main>
+
+<button id="cbar" class="cbar" type="button" data-act="cart" hidden></button>
+<nav class="tabs" aria-label="Navigation">
+  <a href="/" data-link id="tHome"></a>
+  <button type="button" data-act="loc" id="tLoc"></button>
+  <button type="button" data-act="cart" id="tCart"></button>
+</nav>
+
+<div id="ov" class="ov" data-act="close"></div>
+<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true"></aside>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
