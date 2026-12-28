@@ -23,7 +23,7 @@
 <div id="panel" hidden>
   <header class="top"><div class="wrap">
     <img src="/assets/logo.png" alt="GardaGo">
-    <nav class="tabs"><button class="chip on" data-tab="orders">Заказы <span id="newCnt"></span></button><button class="chip" data-tab="menu">Меню</button></nav>
+    <nav class="tabs"><button class="chip on" data-tab="orders">Заказы <span id="newCnt"></span></button><button class="chip" data-tab="rest">Заведения</button><button class="chip" data-tab="menu">Меню</button></nav>
     <button id="logout" class="btn ghost" style="height:40px;margin:0 0 0 auto;padding:0 18px">Выйти</button>
   </div></header>
 
@@ -32,12 +32,48 @@
     <div id="orders" class="olist"></div>
   </main>
 
+  <main class="wrap" id="tabRest" hidden>
+    <form id="rForm" class="box wide f" novalidate>
+      <h2 id="rTitle">Новое заведение</h2><input type="hidden" id="rId">
+      <div class="two">
+        <div class="fld"><label for="rName">Название</label><input id="rName" maxlength="80" required></div>
+        <div class="fld"><label for="rSlug">Адрес страницы (латиница, только при создании)</label><input id="rSlug" maxlength="60" placeholder="cafe-name"></div>
+        <div class="fld"><label for="rKind">Тип</label><select id="rKind"><option value="cafe">Кафе</option><option value="restaurant">Ресторан</option><option value="fastfood">Фастфуд</option></select></div>
+        <div class="fld"><label for="rCuisine">Кухня (коды через запятую)</label><input id="rCuisine" placeholder="shashlik,khinkali,soups"></div>
+        <div class="fld"><label for="rFee">Доставка, ₾</label><input id="rFee" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="fld"><label for="rMin">Мин. заказ, ₾</label><input id="rMin" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="fld"><label for="rComm">Комиссия GardaGo, %</label><input id="rComm" type="number" min="0" max="100" step="0.5" inputmode="decimal"></div>
+        <div class="fld"><label for="rHours">Часы работы (текст)</label><input id="rHours" maxlength="120"></div>
+        <div class="fld"><label for="rPhone">Телефон</label><input id="rPhone" type="tel" maxlength="30"></div>
+        <div class="fld"><label for="rAddr">Адрес заведения</label><input id="rAddr" maxlength="150"></div>
+        <div class="fld"><label for="rChat">Telegram chat ID (на будущее)</label><input id="rChat" maxlength="40"></div>
+        <div class="fld"><label for="rStatus">Статус</label><select id="rStatus"><option value="draft">Черновик</option><option value="active">Опубликовано</option><option value="hidden">Скрыто</option></select></div>
+        <div class="fld"><label for="rAcc">Цвет 1</label><input id="rAcc" type="color" value="#ff6a00"></div>
+        <div class="fld"><label for="rAcc2">Цвет 2</label><input id="rAcc2" type="color" value="#e85500"></div>
+      </div>
+      <div class="fld"><label for="rLogo">Логотип (путь /assets/... или https://)</label><input id="rLogo" maxlength="500"></div>
+      <div class="fld"><label for="rCover">Обложка (путь или https://)</label><input id="rCover" maxlength="500"></div>
+      <div class="fld"><label for="rDesc">Описание — русский</label><textarea id="rDesc" rows="2" maxlength="400"></textarea></div>
+      <div class="two">
+        <div class="fld"><label for="rDescAz">Описание — Azərbaycan</label><textarea id="rDescAz" rows="2" maxlength="400"></textarea></div>
+        <div class="fld"><label for="rDescKa">Описание — ქართული</label><textarea id="rDescKa" rows="2" maxlength="400"></textarea></div>
+        <div class="fld"><label for="rDescEn">Описание — English</label><textarea id="rDescEn" rows="2" maxlength="400"></textarea></div>
+      </div>
+      <label class="chk"><input id="rOpen" type="checkbox"> Сейчас принимает заказы (открыто)</label>
+      <label class="chk"><input id="rCard" type="checkbox"> Оплата картой при получении</label>
+      <p id="rErr" class="msg" role="alert"></p>
+      <div class="row"><button class="btn" type="submit">Сохранить</button><button class="btn ghost" type="button" id="rCancel" hidden>Отменить</button></div>
+    </form>
+    <div id="rList" class="ilist"></div>
+  </main>
+
   <main class="wrap" id="tabMenu" hidden>
     <form id="itemForm" class="box wide f" novalidate>
       <h2 id="formTitle">Новое блюдо</h2>
       <input type="hidden" id="iId">
       <div class="two">
         <div class="fld"><label for="iName">Название (русский)</label><input id="iName" maxlength="80" required></div>
+        <div class="fld"><label for="iRest">Заведение</label><select id="iRest"></select></div>
         <div class="fld"><label for="iCat">Категория</label><select id="iCat"></select></div>
         <div class="fld"><label for="iPrice">Цена, ₾</label><input id="iPrice" type="number" min="0" step="0.5" inputmode="decimal" required></div>
         <div class="fld"><label for="iEmoji">Эмодзи (если нет фото)</label><input id="iEmoji" maxlength="8" placeholder="🍕"></div>
