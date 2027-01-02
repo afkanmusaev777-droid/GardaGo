@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, content_type TEXT NOT NULL CHECK (content_type IN ('image/jpeg','image/png','image/webp')), size INTEGER NOT NULL, data TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')));
