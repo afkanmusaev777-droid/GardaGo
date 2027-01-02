@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (c) => (c / 100).toFixed(2).replace(/\.00$/, '') + ' ₾';
 const safeUrl = (u) => (/^(https:\/\/|\/)/.test(u || '') ? u : '');
-const STATUS = { new: 'Новый', confirmed: 'Подтверждён', cooking: 'Готовится', delivering: 'В пути', done: 'Доставлен', cancelled: 'Отменён' };
+const STATUS = { new: 'Новый', confirmed: 'Принят заведением', cooking: 'Готовится', courier_assigned: 'Курьер назначен', picked_up: 'Курьер забрал', delivering: 'В пути', done: 'Доставлен', cancelled: 'Отменён' };
 const PAY = { cash: '💵 Наличными', card: '💳 Картой' };
 let cats = [], items = [], rests = [], orders = [], timer = null;
 
@@ -76,7 +76,7 @@ function renderMenu() {
   }).join('') || '<p class="msg" style="color:var(--mut)">Меню пусто. Добавьте первое блюдо.</p>';
 }
 function resetForm() {
-  $('#itemForm').reset(); $('#iId').value = ''; $('#formTitle').textContent = 'Новое блюдо'; $('#itemCancel').hidden = true; $('#itemErr').textContent = ''; $('#iAvail').checked = true;
+  $('#itemForm').reset(); $('#iId').value = ''; setPreview(''); $('#formTitle').textContent = 'Новое блюдо'; $('#itemCancel').hidden = true; $('#itemErr').textContent = ''; $('#iAvail').checked = true;
 }
 $('#itemCancel').addEventListener('click', resetForm);
 $('#items').addEventListener('click', async (e) => {
@@ -84,7 +84,7 @@ $('#items').addEventListener('click', async (e) => {
   if (b.dataset.edit) {
     const i = items.find((x) => x.id === Number(b.dataset.edit));
     $('#iId').value = i.id; $('#iRest').value = i.restaurant_id || ''; $('#iName').value = i.name; $('#iCat').value = i.category_id; $('#iPrice').value = i.price_cents / 100;
-    $('#iEmoji').value = i.emoji; $('#iImg').value = i.image_url; $('#iDesc').value = i.description; $('#iNameAz').value = i.name_az; $('#iNameKa').value = i.name_ka; $('#iDescAz').value = i.description_az; $('#iDescKa').value = i.description_ka; $('#iAvail').checked = !!i.available;
+    $('#iEmoji').value = i.emoji; $('#iImg').value = i.image_url; setPreview(i.image_url); $('#iDesc').value = i.description; $('#iNameAz').value = i.name_az; $('#iNameKa').value = i.name_ka; $('#iDescAz').value = i.description_az; $('#iDescKa').value = i.description_ka; $('#iAvail').checked = !!i.available;
     $('#formTitle').textContent = 'Изменить блюдо'; $('#itemCancel').hidden = false; $('#itemForm').scrollIntoView({ behavior: 'smooth' });
   } else if (b.dataset.del) {
     const i = items.find((x) => x.id === Number(b.dataset.del));
@@ -130,4 +130,73 @@ $('#rForm').addEventListener('submit', async (e) => {
     is_open: $('#rOpen').checked, accepts_card: $('#rCard').checked };
   try { await api('/api/admin/restaurants', { method: id ? 'PUT' : 'POST', body: JSON.stringify(body) }); rReset(); await loadRests(); await loadMenu(); }
   catch (x) { $('#rErr').textContent = x.message; }
+});
+
+/* ---------- Фото блюда ---------- */
+const PH_MAX = 380 * 1024;
+function setPreview(u) {
+  const ok = safeUrl(u), img = $('#phPrev');
+  img.hidden = !ok; $('#phEmpty').hidden = !!ok; $('#phDel').hidden = !ok;
+  $('#phPick').textContent = ok ? 'Заменить фото' : 'Загрузить фотографию';
+  if (ok) img.src = u; else img.removeAttribute('src');
+}
+$('#iImg').addEventListener('input', (e) => setPreview(e.target.value.trim()));
+$('#phPrev').addEventListener('error', () => { $('#phPrev').hidden = true; $('#phEmpty').hidden = false; });
+
+function loadImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(url); res(im); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Не удалось прочитать фото')); };
+    im.src = url;
+  });
+}
+/* Уменьшаем и сжимаем на телефоне: так быстрее грузится и нет GPS-меток. */
+async function compress(file) {
+  const im = await loadImage(file);
+  let side = 900;
+  for (let round = 0; round < 6; round++) {
+    const k = Math.min(1, side / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    for (const q of [0.82, 0.72, 0.62]) {
+      const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', q));
+      if (blob && blob.size <= PH_MAX) return blob;
+    }
+    side = Math.round(side * 0.8);
+  }
+  throw new Error('Фото слишком сложное, выберите другое');
+}
+async function rawFetch(url, opt) {
+  const r = await fetch(url, { credentials: 'same-origin', ...opt });
+  if (r.status === 401) { showLogin(); throw new Error('Войдите заново'); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Ошибка сервера');
+  return d;
+}
+function refreshListKeepForm() { const c = $('#iCat').value, r = $('#iRest').value; renderMenu(); $('#iCat').value = c; $('#iRest').value = r; }
+$('#phPick').addEventListener('click', () => { $('#phMsg').textContent = ''; $('#phFile').click(); });
+$('#phFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  const msg = $('#phMsg'), btn = $('#phPick'); msg.style.color = ''; msg.textContent = 'Обрабатываю фото…'; btn.disabled = true;
+  try {
+    if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name)) throw new Error('Выберите изображение');
+    const blob = await compress(file), id = $('#iId').value, old = $('#iImg').value.trim();
+    msg.textContent = 'Загружаю…';
+    const d = await rawFetch('/api/admin/upload' + (id ? '?item_id=' + encodeURIComponent(id) : ''), { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob });
+    if (!id && /^\/media\/[0-9a-f]{24}$/.test(old)) rawFetch('/api/admin/upload?url=' + encodeURIComponent(old), { method: 'DELETE' }).catch(() => {});
+    $('#iImg').value = d.url; setPreview(d.url);
+    if (id) { const it = items.find((x) => x.id === Number(id)); if (it) it.image_url = d.url; refreshListKeepForm(); }
+    msg.textContent = (id ? 'Фото сохранено' : 'Фото загружено, нажмите «Сохранить»') + ' (' + Math.round(d.size / 1024) + ' КБ)';
+  } catch (x) { msg.style.color = '#c62828'; msg.textContent = x.message; }
+  finally { btn.disabled = false; }
+});
+$('#phDel').addEventListener('click', async () => {
+  const id = $('#iId').value, cur = $('#iImg').value.trim(), msg = $('#phMsg'); msg.style.color = ''; msg.textContent = '';
+  try {
+    if (id && /^\/media\//.test(cur)) { await rawFetch('/api/admin/upload?item_id=' + encodeURIComponent(id), { method: 'DELETE' }); const it = items.find((x) => x.id === Number(id)); if (it) it.image_url = ''; refreshListKeepForm(); }
+    else if (/^\/media\//.test(cur)) await rawFetch('/api/admin/upload?url=' + encodeURIComponent(cur), { method: 'DELETE' });
+    $('#iImg').value = ''; setPreview('');
+    msg.textContent = id && !/^\/media\//.test(cur) ? 'Ссылка убрана, нажмите «Сохранить»' : 'Фото удалено';
+  } catch (x) { msg.style.color = '#c62828'; msg.textContent = x.message; }
 });
