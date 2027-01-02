@@ -78,7 +78,12 @@
         <div class="fld"><label for="iPrice">Цена, ₾</label><input id="iPrice" type="number" min="0" step="0.5" inputmode="decimal" required></div>
         <div class="fld"><label for="iEmoji">Эмодзи (если нет фото)</label><input id="iEmoji" maxlength="8" placeholder="🍕"></div>
       </div>
-      <div class="fld"><label for="iImg">Ссылка на фото (https://… или /assets/food/…)</label><input id="iImg" maxlength="500" placeholder="необязательно"></div>
+      <div class="fld"><label>Фотография блюда</label>
+        <div class="ph-up"><img id="phPrev" alt="" hidden><div id="phEmpty" class="ph-empty">Нет фото</div>
+          <div class="ph-btns"><button type="button" class="btn ghost" id="phPick">Загрузить фотографию</button><button type="button" class="btn ghost" id="phDel" hidden>Удалить фото</button></div></div>
+        <input id="phFile" class="vh" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+        <p id="phMsg" class="msg" role="status"></p></div>
+      <div class="fld"><label for="iImg">Или ссылка на фото (https://… или /media/…)</label><input id="iImg" maxlength="500" placeholder="необязательно"></div>
       <div class="fld"><label for="iDesc">Описание (русский)</label><textarea id="iDesc" rows="2" maxlength="300"></textarea></div>
       <div class="two">
         <div class="fld"><label for="iNameAz">Название — Azərbaycan</label><input id="iNameAz" maxlength="80"></div>
